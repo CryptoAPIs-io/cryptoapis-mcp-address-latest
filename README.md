@@ -205,7 +205,7 @@ For **stdio** transport, provide the API key at startup via CLI argument or envi
 |----------|-------------|
 | `--api-key` | Crypto APIs API key |
 | `--transport` | Transport type: `stdio` (default) or `http` |
-| `--host` | HTTP host (default: `127.0.0.1`; use `0.0.0.0` to accept remote connections — requires an auth token with `--api-key`) |
+| `--host` | HTTP host (default: `127.0.0.1`; use `0.0.0.0` to accept remote connections — requires an auth token when a startup key is set via `--api-key` or `CRYPTOAPIS_API_KEY`) |
 | `--auth-token` | Bearer token callers must send (`Authorization: Bearer <token>`); prefer the `MCP_AUTH_TOKEN` env var |
 | `--allowed-hosts` | Comma-separated `Host` header allowlist for non-loopback binds |
 | `--port` | HTTP port (default: `3000`) |
@@ -216,8 +216,8 @@ For **stdio** transport, provide the API key at startup via CLI argument or envi
 
 When using HTTP transport, the server supports two API key modes:
 
-- **With `--api-key`:** The key is used for all requests. `x-api-key` request headers are ignored.
-- **Without `--api-key`:** Each request must include an `x-api-key` header with a valid Crypto APIs key. This enables hosting a public server where each user provides their own key.
+- **With a startup key (`--api-key` or `CRYPTOAPIS_API_KEY`):** The key is used for all requests. `x-api-key` request headers are ignored.
+- **Without a startup key (no `--api-key` and no `CRYPTOAPIS_API_KEY`):** Each request must include an `x-api-key` header with a valid Crypto APIs key. This enables hosting a public server where each user provides their own key.
 
 ```bash
 # Per-request key mode (multi-tenant)

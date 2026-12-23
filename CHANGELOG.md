@@ -1,5 +1,14 @@
 # @cryptoapis-io/mcp-address-latest
 
+## 0.5.1
+
+### Patch Changes
+
+- Updated dependencies [477b166]
+- Updated dependencies [477b166]
+- Updated dependencies [477b166]
+  - @cryptoapis-io/mcp-shared@0.6.0
+
 ## 0.5.0
 
 ### Minor Changes
@@ -36,7 +45,7 @@
 
 ### Patch Changes
 
-- 8397658: Reject `get-next-nonce` calls for blockchains the endpoint doesn't support, instead of only failing at the API (BL-0165 item 5).
+- 8397658: Reject `get-next-nonce` calls for blockchains the endpoint doesn't support, instead of only failing at the API.
 
   `evm_address_latest`'s `get-next-nonce` action allowed all 9 EVM chains from the tool-wide union, but the underlying endpoint only exists for ethereum, ethereum-classic, and binance-smart-chain per the spec (mainnet/mordor/testnet/sepolia networks only — no amoy/nile/fuji). The other four actions (get-balance, list-transactions, list-token-transfers, list-internal-transactions) were verified against the spec and genuinely support the full 9-chain union, so they're unaffected.
 
